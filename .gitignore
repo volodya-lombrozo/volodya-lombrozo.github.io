@@ -49,3 +49,4 @@ _gnuplot/**/*.svg
 .idea
 *.iml
 .aidy
+_responses/
