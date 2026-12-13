@@ -1,25 +1,21 @@
-TEXS=$(wildcard *.tex)
-PDFS=$(TEXS:.tex=.pdf)
 TYPST ?= typst
 
-.PHONY: all clean typst typst-watch
+.DEFAULT_GOAL := all
+.PHONY: all typst watch typst-watch latex clean
 
-all: $(PDFS)
+all: typst
 
-typst: typst/cv.pdf
+typst: cv.pdf
 
-typst/cv.pdf: typst/cv.typ avatar.jpg
+cv.pdf: cv.typ avatar.jpg
 	$(TYPST) compile --root . $< $@
 
-typst-watch:
-	$(TYPST) watch --root . typst/cv.typ typst/cv.pdf
+watch typst-watch:
+	$(TYPST) watch --root . cv.typ cv.pdf
+
+latex:
+	$(MAKE) -C latex
 
 clean:
-	rm -rf .DS_Store *.aux *.bbl *.bcf *.blg *.fdb_latexmk *.fls *.log *.run.xml *.out
-	rm -rf $(PDFS)
-	rm -rf _minted*
-
-%.pdf: %.tex vl.cls aspell.en.pws
-	latexmk -pdf $<
-	texqc --ignore 'You have requested document class' $<
-	texsc $<
+	$(RM) cv.pdf
+	$(MAKE) -C latex clean

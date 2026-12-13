@@ -47,7 +47,7 @@
 
 \newcommand\vlPrintPhoto{
 \begin{textblock}{2.1}[1,1](14,3.5){
-\includegraphics[width=\textwidth]{avatar.jpg}
+\includegraphics[width=\textwidth]{../avatar.jpg}
 }\end{textblock}
 }
 

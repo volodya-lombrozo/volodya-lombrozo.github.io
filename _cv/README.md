@@ -1,27 +1,41 @@
 # CV
 
-Here is my CV. It is written in LaTeX. You can find 3 different versions of my
-CV in the `_cv` directory:
+The main CV is written in [Typst](https://typst.app/open-source/).
+Edit `cv.typ`; the generated PDF is `cv.pdf`.
+The shared photo is `avatar.jpg`, and recommendation letters are in `recommendations/`.
 
-- `cv.pdf`: The full version of my CV.
-- `cv-short.pdf`: A short version of my CV.
-- `cv-1page.pdf`: A one-page version of my CV.
+## Build
 
-## How to build
+Install Typst, for example with `brew install typst` on macOS, then run:
 
-To build the CV, you need to
-install [latexmk](https://mg.readthedocs.io/latexmk.html),
-[texsc](https://github.com/yegor256/texsc),
-and [texqc](https://github.com/yegor256/texqc). Also you need to
-install [aspell](http://aspell.net). To build the CV, run the
-following command:
-
-```bash
-make all
+```sh
+make
 ```
 
-To clean the build files, run the following command:
+This compiles only the Typst CV. The commands work from either the repository
+root or `_cv`. From the repository root, the output is `_cv/cv.pdf`.
 
-```bash
-make clean
+To rebuild automatically while editing:
+
+```sh
+make watch
 ```
+
+`make typst` and `make typst-watch` are also supported.
+To invoke the compiler directly from `_cv`, use `typst compile cv.typ cv.pdf`.
+The layout uses Typst's bundled Libertinus Serif font without external packages.
+
+## Archived LaTeX versions
+
+The older English, long English, and Russian versions live in `latex/`.
+They are excluded from the default build. To compile only those versions:
+
+```sh
+make latex
+```
+
+This requires `latexmk` and a TeX installation, and writes PDFs to `_cv/latex/`.
+See [latex/README.md](latex/README.md) for details.
+
+`make clean` removes PDFs and LaTeX build files. Generated CV PDFs are ignored
+by Git; recommendation PDFs remain tracked.

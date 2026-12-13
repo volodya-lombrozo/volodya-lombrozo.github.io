@@ -1,35 +1,35 @@
-// English CV, copied from ../cv.tex. Compile with --root .. for the photo.
+// Main CV. Layout follows the archived LaTeX version in latex/vl.cls.
 #set document(title: "Vladimir Zakharov - CV", author: "Vladimir Zakharov")
 #set page(
-  paper: "a4",
-  margin: (left: 30mm, right: 20mm, top: 20mm, bottom: 20mm),
-  background: place(left + top, rect(width: 10mm, height: 100%, fill: rgb("2f343f"))),
-  footer: context align(center, text(size: 9pt, fill: gray)[
-    #counter(page).display("1 / 1", both: true)
-  ]),
+  paper: "us-letter",
+  margin: (left: 114.75pt, right: 76.5pt, top: 99pt, bottom: 99pt),
+  background: context {
+    place(left + top, rect(width: 76.5pt, height: 100%, fill: rgb("2f343f")))
+    if counter(page).get().first() == 1 {
+      place(left + top, dx: 454.5pt, dy: 92.4pt,
+        image("avatar.jpg", width: 80.325pt))
+    }
+  },
 )
-#set text(font: "Libertinus Serif", size: 11pt, lang: "en")
-#set par(justify: false, spacing: 6pt)
+#set text(font: "Libertinus Serif", size: 12pt, lang: "en", hyphenate: true)
+#set par(justify: true, leading: 0.5em, spacing: 4pt)
 #set heading(numbering: none)
-#set list(indent: 12pt, body-indent: 5pt, spacing: 4pt)
-#show heading.where(level: 2): set text(size: 13pt)
+#set list(indent: 16pt, body-indent: 7pt, tight: false, spacing: 10pt)
+#show heading.where(level: 2): it => block(above: 22pt, below: 18pt)[
+  #text(size: 12pt, weight: "bold", it.body)
+]
+#show list: set par(justify: false)
 #show link: underline
 
-#grid(
-  columns: (1fr, 26mm),
-  gutter: 8mm,
-  [
-    #text(size: 22pt, weight: "bold")[Vladimir Zakharov]
+#text(size: 14.4pt, weight: "bold")[Vladímir Zakhárov]
 
-    #link("mailto:volodya.lombrozo@gmail.com")[volodya.lombrozo\@gmail.com] \
-    #link("https://github.com/volodya-lombrozo")[GitHub] /
-    #link("https://stackoverflow.com/users/10423604/volodya-lombrozo")[StackOverflow] /
-    #link("https://www.linkedin.com/in/vladimir-zakharov-lombrozo-b71744216/")[LinkedIn]
-  ],
-  image("../avatar.jpg", width: 26mm),
-)
+#v(18pt)
+#link("mailto:volodya.lombrozo@gmail.com")[volodya.lombrozo\@gmail.com] \
+#link("https://github.com/volodya-lombrozo")[GitHub] /
+#link("https://stackoverflow.com/users/10423604/volodya-lombrozo")[StackOverflow] /
+#link("https://www.linkedin.com/in/vladimir-zakharov-lombrozo-b71744216/")[LinkedIn]
 
-#v(10pt)
+#v(31pt)
 
 #link("https://catalog-education.oracle.com/pls/certview/sharebadge?id=87F6A2FE819A5A5AF4120A05900AB28A461EE9A3EE9FBFA02721FADAEB3BCE19")[Oracle-certified]
 developer and architect with over ten years of experience in engineering complex systems
